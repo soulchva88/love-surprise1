@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Scan</title>
+<style>
+body{
+    background:#000;
+    color:#00ff41;
+    font-family:Courier New, monospace;
+    margin:0;
+    padding:20px;
+    font-size:18px;
+}
+
+#terminal{
+    white-space:pre-wrap;
+    line-height:1.6;
+}
+
+.cursor{
+    animation:blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:0;}
+}
+
+.love{
+    color:#ff4d88;
+    font-size:32px;
+    text-align:center;
+    margin-top:30px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+<div id="terminal"></div>
+<script>
+
+const lines = [
+"> Запуск системы...",
+"> Подключение к базе данных...",
+"> Поиск самого важного человека...",
+"> Анализ воспоминаний...",
+"> Проверка сообщений...",
+"> Проверка улыбки...",
+"> Проверка чувств...",
+"",
+"> Совпадение найдено.",
+"",
+"> Имя объекта: [Юленька]",
+"> Статус: Единственная",
+"> Вероятность забыть: 0%",
+"> Вероятность любить: 100%",
+"",
+"> Вывод результата..."
+];
+
+const terminal = document.getElementById("terminal");
+
+let index = 0;
+
+function typeLine(){
+
+    if(index < lines.length){
+
+        terminal.innerHTML += lines[index] + "\n";
+        index++;
+
+        setTimeout(typeLine, 1200);
+
+    } else {
+
+        setTimeout(() => {
+
+            terminal.innerHTML +=
+            '\n\n<div class="love">❤️ Я ЛЮБЛЮ ТЕБЯ ❤️</div>';
+
+        },1500);
+
+    }
+}
+
+typeLine();
+
+</script>
+</body>
+</html
